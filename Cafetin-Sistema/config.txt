@@ -1,0 +1,15 @@
+# Credenciales de acceso al sistema Cafetin Central
+# Formato: email,password,rol,nombre
+
+# Administrador
+carlos@email.com,carlos123,admin,Carlos Lopez
+
+# Cliente
+juan@email.com,juan123,cliente,Juan Perez
+maria@email.com,maria123,cliente,Maria Garcia
+
+# Personal de Cocina
+ana@email.com,ana123,cocina,Ana Rodriguez
+
+# Personal de Reparto
+pedro@email.com,pedro123,reparto,Pedro Martinez

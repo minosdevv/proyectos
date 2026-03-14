@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetin Central</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla de Login/Registro (visible antes de autenticarse) -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Cafetin Central</h1>
+            </div>
+            
+            <!-- Sección de Login -->
+            <div id="login-section">
+                <h2>Iniciar Sesión</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" required placeholder="Ingresa tu email">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña:</label>
+                        <input type="password" id="login-password" required placeholder="Ingresa tu contraseña">
+                    </div>
+                    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                </form>
+                <p class="auth-switch">¿No tienes cuenta? <a href="#" id="switch-to-register">Regístrate aquí</a></p>
+            </div>
+            
+            <!-- Sección de Registro -->
+            <div id="register-section" style="display: none;">
+                <h2>Crear Cuenta</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Nombre:</label>
+                        <input type="text" id="register-name" required placeholder="Ingresa tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email:</label>
+                        <input type="email" id="register-email" required placeholder="Ingresa tu email">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Contraseña:</label>
+                        <input type="password" id="register-password" required placeholder="Crea una contraseña">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirmar Contraseña:</label>
+                        <input type="password" id="register-confirm" required placeholder="Confirma tu contraseña">
+                    </div>
+                    <button type="submit" class="btn-primary">Registrarse</button>
+                </form>
+                <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="switch-to-login">Inicia sesión aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aplicación Principal (oculta hasta autenticarse) -->
+    <div id="app-container" class="app-container" style="display: none;">
+        <!-- Header con selector de roles -->
+        <header class="header">
+            <div class="logo">
+                <h1>Cafetin Central</h1>
+            </div>
+            
+            <!-- Información del usuario logueado -->
+            <div class="user-info" id="user-info">
+                <span class="user-name" id="user-name"></span>
+                <span class="user-role" id="user-role"></span>
+                <button class="btn-logout" id="btn-logout">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <!-- Modal de autenticación -->
+        <div id="auth-modal" class="modal">
+            <div class="modal-content auth-modal-content">
+                <span class="modal-close" id="auth-modal-close">&times;</span>
+                
+                <!-- Sección de Login -->
+                <div id="login-section">
+                    <h2>Iniciar Sesión</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email:</label>
+                            <input type="email" id="login-email" required placeholder="Ingresa tu email">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Contraseña:</label>
+                            <input type="password" id="login-password" required placeholder="Ingresa tu contraseña">
+                        </div>
+                        <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                    </form>
+                    <p class="auth-switch">¿No tienes cuenta? <a href="#" id="switch-to-register">Regístrate aquí</a></p>
+                    <div class="demo-credentials">
+                        <p><strong>Credenciales de prueba:</strong></p>
+                        <p>Cliente: juan@email.com / juan123</p>
+                        <p>Admin: carlos@email.com / carlos123</p>
+                        <p>Cocina: ana@email.com / ana123</p>
+                        <p>Reparto: pedro@email.com / pedro123</p>
+                    </div>
+                </div>
+                
+                <!-- Sección de Registro -->
+                <div id="register-section" style="display: none;">
+                    <h2>Crear Cuenta</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Nombre:</label>
+                            <input type="text" id="register-name" required placeholder="Ingresa tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email:</label>
+                            <input type="email" id="register-email" required placeholder="Ingresa tu email">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Contraseña:</label>
+                            <input type="password" id="register-password" required placeholder="Crea una contraseña">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">Confirmar Contraseña:</label>
+                            <input type="password" id="register-confirm" required placeholder="Confirma tu contraseña">
+                        </div>
+                        <button type="submit" class="btn-primary">Registrarse</button>
+                    </form>
+                    <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="switch-to-login">Inicia sesión aquí</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista Cliente -->
+        <section id="vista-cliente" class="vista activa">
+            <div class="cliente-layout">
+                <!-- Menú de productos -->
+                <div class="menu-section">
+                    <h2>📋 Menú</h2>
+                    <div class="productos-grid" id="productos-container">
+                        <!-- Los productos se generan dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Carrito de compras -->
+                <aside class="carrito-section">
+                    <h2>🛒 Carrito</h2>
+                    <div class="carrito-items" id="carrito-items">
+                        <p class="carrito-vacio">El carrito está vacío</p>
+                    </div>
+                    <div class="carrito-total">
+                        <span>Total:</span>
+                        <span id="carrito-total">$0.00</span>
+                    </div>
+                    
+                    <div class="opciones-entrega">
+                        <h3>Tipo de Entrega:</h3>
+                        <label>
+                            <input type="radio" name="entrega" value="delivery" checked>
+                            🚚 Delivery
+                        </label>
+                        <label>
+                            <input type="radio" name="entrega" value="retiro">
+                            🏠 Retiro en tienda
+                        </label>
+                    </div>
+
+                    <button class="btn-primary" id="btn-realizar-pedido">Realizar Pedido</button>
+
+                    <!-- Puntos del cliente -->
+                    <div class="puntos-section">
+                        <h3>⭐ Mis Puntos</h3>
+                        <p class="puntos-display" id="puntos-display">0 puntos</p>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Historial de pedidos del cliente -->
+            <div class="historial-pedidos">
+                <h2>📦 Mis Pedidos</h2>
+                <div id="historial-cliente">
+                </div>
+            </div>
+
+            <!-- Chat de Soporte -->
+            <div class="chat-panel">
+                <h3>💬 Chat de Soporte</h3>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-cliente-mensajes">
+                        <div class="chat-message bot">
+                            <div class="message-content">
+                                <strong>Bot:</strong> Hola! Como podemos ayudarte hoy?
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-faq">
+                        <h4>Preguntas Frecuentes</h4>
+                        <div class="faq-list">
+                            <button class="faq-btn" onclick="enviarFAQCliente('Como hago un pedido?')">Como hago un pedido?</button>
+                            <button class="faq-btn" onclick="enviarFAQCliente('Cuales son los metodos de pago?')">Cuales son los metodos de pago?</button>
+                            <button class="faq-btn" onclick="enviarFAQCliente('Cuanto tiempo tarda el delivery?')">Cuanto tiempo tarda el delivery?</button>
+                            <button class="faq-btn" onclick="enviarFAQCliente('Tienen servicio a domicilio?')">Tienen servicio a domicilio?</button>
+                            <button class="faq-btn" onclick="enviarFAQCliente('Puedo cancelar mi pedido?')">Puedo cancelar mi pedido?</button>
+                            <button class="faq-btn" onclick="enviarFAQCliente('Cuales son los horarios?')">Cuales son los horarios?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vista Admin -->
+        <section id="vista-admin" class="vista">
+            <div class="admin-layout">
+                <h2>🔧 Panel de Administración</h2>
+                
+                <!-- Inventario -->
+                <div class="admin-panel">
+                    <h3>📦 Inventario de Productos</h3>
+                    <table class="tabla-inventario">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-inventario">
+                            <!-- Se genera dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Reseñas -->
+                <div class="admin-panel">
+                    <h3>⭐ Reseñas de Clientes</h3>
+                    <div id="resenas-container">
+                        <p>No hay reseñas aún</p>
+                    </div>
+                </div>
+
+                <!-- Estadísticas -->
+                <div class="admin-panel">
+                    <h3>📊 Estadísticas</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number" id="stat-pedidos-hoy">0</span>
+                            <span class="stat-label">Pedidos Hoy</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="stat-ingresos-hoy">$0</span>
+                            <span class="stat-label">Ingresos Hoy</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="stat-clientes">0</span>
+                            <span class="stat-label">Clientes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat de Clientes -->
+                <div class="admin-panel chat-panel">
+                    <h3>Mensajes de Clientes</h3>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="chat-message bot">
+                                <div class="message-content">
+                                    <strong>Bot:</strong> Bienvenido al chat de soporte. Los mensajes de los clientes apareceran aqui.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-faq">
+                            <h4>Preguntas Frecuentes</h4>
+                            <div class="faq-list">
+                                <button class="faq-btn" onclick="enviarFAQ('Como hago un pedido?')">Como hago un pedido?</button>
+                                <button class="faq-btn" onclick="enviarFAQ('Cuales son los metodos de pago?')">Cuales son los metodos de pago?</button>
+                                <button class="faq-btn" onclick="enviarFAQ('Cuanto tiempo tarda el delivery?')">Cuanto tiempo tarda el delivery?</button>
+                                <button class="faq-btn" onclick="enviarFAQ('Tienen servicio a domicilio?')">Tienen servicio a domicilio?</button>
+                                <button class="faq-btn" onclick="enviarFAQ('Puedo cancelar mi pedido?')">Puedo cancelar mi pedido?</button>
+                                <button class="faq-btn" onclick="enviarFAQ('Cuales son los horarios?')">Cuales son los horarios?</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vista Cocina -->
+        <section id="vista-cocina" class="vista">
+            <div class="cocina-layout">
+                <h2>👨‍🍳 Panel de Cocina</h2>
+                
+                <div class="tablero-cocina">
+                    <!-- Pedidos pendientes -->
+                    <div class="columna-pedidos">
+                        <h3>⏳ Pendientes</h3>
+                        <div id="cocina-pendientes" class="pedidos-columna">
+                            <!-- Se genera dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Pedidos en preparación -->
+                    <div class="columna-pedidos">
+                        <h3>🔥 En Preparación</h3>
+                        <div id="cocina-preparacion" class="pedidos-columna">
+                            <!-- Se genera dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Pedidos listos -->
+                    <div class="columna-pedidos">
+                        <h3>✅ Listos</h3>
+                        <div id="cocina-listos" class="pedidos-columna">
+                            <!-- Se genera dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vista Reparto -->
+        <section id="vista-reparto" class="vista">
+            <div class="reparto-layout">
+                <h2>🚚 Panel de Reparto</h2>
+                
+                <div class="tablero-reparto">
+                    <!-- Pedidos para delivery -->
+                    <div class="columna-pedidos">
+                        <h3>📦 Pedidos para Delivery</h3>
+                        <div id="reparto-pendientes" class="pedidos-columna">
+                            <!-- Se genera dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Pedidos en camino -->
+                    <div class="columna-pedidos">
+                        <h3>🚶 En Camino</h3>
+                        <div id="reparto-en-camino" class="pedidos-columna">
+                            <!-- Se genera dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Pedidos entregados -->
+                    <div class="columna-pedidos">
+                        <h3>🏁 Entregados</h3>
+                        <div id="reparto-entregados" class="pedidos-columna">
+                            <!-- Se genera dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- Fin de app-container -->
+
+    <!-- Modal para mensajes -->
+    <div id="modal-mensaje" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modal-close">&times;</span>
+            <p id="modal-texto"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
